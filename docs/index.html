@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼츠 메이커 사용 가이드</title>
+<meta name="claude:search" content="맥·윈도우·리눅스에서 무료 도구로 인스타 릴스·유튜브 쇼츠를 만드는 Claude 스킬의 사용 가이드. 운영체제별 설치부터 영상 넣기, 소음 제거와 자동 자막, 무료 배경음악, 세로 변환, 인스타 업로드까지 순서대로 안내하고 바로 복사해 쓰는 프롬프트 예시를 담았다. 지하철 노선도처럼 이어진 단계와 휴대폰 화면 미리보기로 구성된 반응형 튜토리얼 페이지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#4d4d4d,#a6adb8);--ln:light-dark(#e3e3e3,#272c35);--card:light-dark(#f4f5f6,#161a21);--r:#e6261f;--b:#0a5cff;--a:#ffb400;--g:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.08;margin:0 0 18px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:34em}
+.sub{color:var(--mut);margin-bottom:28px}
+a{color:var(--b)}
+code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{margin:0;overflow-x:auto;font:14.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.code{position:relative;background:#14171c;color:#eef0f3;border-radius:12px;padding:14px 78px 14px 16px;margin-top:10px}
+.code.prompt{background:light-dark(#fff8e1,#2a2410);color:var(--ink);border:1px solid light-dark(#f0d58a,#5a4a1c);font-family:inherit}
+.code.prompt pre{font-family:inherit;font-size:16px}
+.cp{position:absolute;top:8px;right:8px;min-height:36px;min-width:58px;border:0;border-radius:8px;background:#2b313b;color:#fff;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.prompt .cp{background:var(--ink);color:var(--bg)}
+.cp:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav.scroll a:hover{background:var(--card)}
+.scroll{overflow-x:auto}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.req{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.req div{border-top:6px solid var(--c);padding-top:10px}
+.req b{display:block;font-size:17px}
+.req span{color:var(--mut);font-size:15px}
+.phone{width:min(300px,72vw);margin:0 auto;aspect-ratio:9/16;background:#0b0b0c;border-radius:40px;padding:10px;box-shadow:0 30px 60px -25px rgba(0,0,0,.45)}
+.scr{position:relative;height:100%;border-radius:31px;overflow:hidden;background:#20262f}
+.scr svg{position:absolute;inset:0;width:100%;height:100%}
+.safe{position:absolute;top:13%;bottom:21%;left:6%;right:17%;border:2px dashed rgba(255,255,255,.55);border-radius:6px}
+.safe i{position:absolute;top:-24px;left:-2px;font:600 12px/1 inherit;font-family:inherit;color:#fff;font-style:normal;background:rgba(0,0,0,.45);padding:4px 6px;border-radius:4px}
+.cap{position:absolute;left:8%;right:19%;bottom:31%;text-align:center;color:#fff;font-weight:800;font-size:clamp(19px,5.4vw,24px);line-height:1.25;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.7)}
+.cap em{font-style:normal;background:var(--a);color:#111;padding:0 5px;border-radius:5px;text-shadow:none}
+.ico{position:absolute;right:5%;bottom:14%;display:grid;gap:14px}
+.ico span{width:26px;height:26px;border-radius:50%;border:2.5px solid #fff;opacity:.85}
+.bar{position:absolute;left:6%;right:22%;bottom:7%;display:grid;gap:6px}
+.bar span{height:7px;border-radius:4px;background:rgba(255,255,255,.75)}
+.bar span+span{width:60%;opacity:.6}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.tags span{border:2px solid var(--c);border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px}
+/* metro */
+.metro{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.metro li{position:relative;border-top:9px solid var(--c);padding:30px 14px 0 0}
+.metro li::before{content:"";position:absolute;top:-19px;left:0;width:29px;height:29px;border-radius:50%;background:var(--bg);border:6px solid var(--ink)}
+.metro li.you::before{background:var(--a)}
+.metro b{display:block;font-size:17px;margin-bottom:4px}
+.metro span{display:block;color:var(--mut);font-size:15px;line-height:1.5}
+.metro small{display:inline-block;margin-top:8px;background:var(--a);color:#111;font-weight:700;font-size:13px;padding:2px 8px;border-radius:5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;color:var(--mut);font-size:15px}
+.legend span::before{content:"";display:inline-block;width:22px;height:7px;border-radius:4px;background:var(--c);margin-right:7px;vertical-align:middle}
+/* steps */
+.dark{background:light-dark(#f4f5f6,#12161c)}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:18px}
+ol.steps>li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+ol.steps>li.opt::before{background:var(--mut)}
+.note{color:var(--mut);font-size:15px;margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.box{background:var(--card);border-radius:16px;padding:20px}
+.box ul{margin:8px 0 0;padding-left:20px}
+.box li{margin-bottom:6px}
+/* examples */
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ex article{border:1px solid var(--ln);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.ex .k{display:inline-block;align-self:flex-start;border:2px solid var(--c);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;margin-bottom:10px}
+.ex .then{margin-top:12px;font-size:15px;color:var(--mut)}
+.ex .then b{color:var(--ink)}
+/* files */
+.tree{background:#14171c;color:#eef0f3;border-radius:14px;padding:18px;font:14.5px/1.9 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre}
+.tree i{color:#8fa0b6;font-style:normal}
+ol.flow{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+ol.flow li{border-top:6px solid var(--r);padding-top:10px;font-size:15.5px}
+ol.flow b{display:block;font-size:16.5px}
+/* os picker */
+.pick{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:4px;margin:6px 0 16px}
+.pick button{min-height:44px;padding:0 20px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 16px/1 inherit;font-family:inherit;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--b);color:#fff}
+body[data-os=mac] .os:not(.mac),body[data-os=win] .os:not(.win),body[data-os=linux] .os:not(.linux){display:none}
+.moods{display:grid;gap:12px;margin-top:16px}
+.moods div{border-left:8px solid var(--c);padding:4px 0 4px 14px}
+.moods b{display:block;font-size:17px}
+.moods span{color:var(--mut);font-size:15px}
+/* faq */
+details{border-bottom:1px solid var(--ln);padding:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:10px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--mut)}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:900px){.metro{grid-template-columns:minmax(0,1fr)}.metro li{border-top:0;border-left:9px solid var(--c);padding:0 0 26px 30px}.metro li::before{top:-2px;left:-19px}ol.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.hero,.two,.ex{grid-template-columns:minmax(0,1fr)}.hero .pic{order:-1}.req{grid-template-columns:minmax(0,1fr)}ol.steps>li{grid-template-columns:minmax(0,1fr)}ol.flow{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>찍어둔 영상을 자막 들어간 릴스로, 내 컴퓨터에서 무료로</h1>
+   <p class="lead">Claude에게 “이 영상 쇼츠로 만들어줘”라고 하면 소음 제거, 자동 자막, 무료 배경음악, 9:16 변환까지 해서 바로 올릴 mp4와 캡션을 만들어 줘요. 처음 한 번 설치하고, 그다음부터는 영상만 넣고 말로 시키면 돼요.</p>
+   <div class="req">
+    <div style="--c:var(--b)"><b>맥 · 윈도우 · 리눅스</b><span>64비트, 메모리 8GB 이상, 저장공간 10GB 이상 여유 있게</span></div>
+    <div style="--c:var(--a)"><b>Claude 유료 플랜</b><span>Pro 이상. 맥·윈도우는 데스크톱 앱, 리눅스는 터미널에서 써요</span></div>
+    <div style="--c:var(--g)"><b>도구는 전부 무료</b><span>영상은 내 컴퓨터 안에서만 처리하고, Claude는 받아쓴 글자만 읽어요</span></div>
+   </div>
+  </div>
+  <div class="pic">
+   <div class="phone" role="img" aria-label="완성된 릴스 화면 예시: 단어별로 강조되는 큰 자막과 인스타 버튼을 피한 안전 영역">
+    <div class="scr">
+     <svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+       <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4656"/><stop offset="1" stop-color="#232a34"/></linearGradient>
+       <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fb4ff"/><stop offset="1" stop-color="#0a5cff"/></linearGradient>
+      </defs>
+      <rect width="90" height="160" fill="url(#wall)"/>
+      <rect x="62" y="18" width="18" height="26" rx="1.5" fill="#4b5a6d"/><rect x="64" y="20" width="14" height="22" fill="#6f8198"/>
+      <path d="M0 98h90v62H0z" fill="#8a6446"/><path d="M0 98h90v3H0z" fill="#a47a57"/>
+      <path d="M18 99l-7 4h68l-7-4z" fill="#0d0f12"/>
+      <rect x="20" y="62" width="50" height="35" rx="2.5" fill="#1a1d22"/>
+      <rect x="22.5" y="64.5" width="45" height="30" rx="1" fill="url(#glow)"/>
+      <rect x="27" y="70" width="20" height="3" rx="1.5" fill="#fff" opacity=".9"/>
+      <rect x="27" y="76" width="30" height="2.4" rx="1.2" fill="#fff" opacity=".55"/>
+      <rect x="27" y="81" width="24" height="2.4" rx="1.2" fill="#fff" opacity=".55"/>
+      <rect x="50" y="68" width="13" height="8" rx="2" fill="#ffb400"/>
+      <path d="M8 160c2-22 10-34 22-36 4 0 6 3 6 8l-3 28z" fill="#2e3742"/>
+      <ellipse cx="80" cy="108" rx="6" ry="2" fill="#5a3f2b"/><rect x="76" y="99" width="8" height="9" rx="1.5" fill="#e8e2d8"/>
+     </svg>
+     <div class="safe"><i>안전 영역</i></div>
+     <div class="cap">단축키 <em>하나로</em><br>바로 바꿔요</div>
+     <div class="ico"><span></span><span></span><span></span></div>
+     <div class="bar"><span></span><span></span></div>
+    </div>
+   </div>
+   <div class="tags"><span style="--c:var(--g)">주변 소음 제거</span><span style="--c:var(--a)">단어별 강조 자막</span><span style="--c:var(--b)">무료 배경음악</span><span style="--c:var(--r)">9:16 · 1080×1920</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="섹션">
+ <a href="#flow">전체 흐름</a><a href="#setup">설치</a><a href="#input">영상 넣기</a><a href="#music">배경음악</a><a href="#examples">프롬프트 예시</a><a href="#upload">인스타 업로드</a><a href="#faq">문제 해결</a>
+</nav>
+
+<section class="band" id="flow">
+ <div class="wrap">
+  <h2>한 번 시키면 여덟 정거장을 지나 완성돼요</h2>
+  <p class="sub">대부분 Claude가 알아서 진행해요. 노란 정거장 하나에서만 직접 골라 주면 돼요.</p>
+  <ol class="metro">
+   <li style="--c:var(--b)"><b>영상 점검</b><span>길이, 해상도, 가로·세로, 소리 상태를 확인해요</span></li>
+   <li style="--c:var(--g)"><b>소음 제거</b><span>에어컨·바람·클릭 소리를 지우고 음량을 맞춰요. 심하면 더 강한 도구로 바꿔요</span></li>
+   <li style="--c:var(--g)"><b>받아쓰기</b><span>말한 내용을 단어마다 시간과 함께 글자로 받아요</span></li>
+   <li class="you" style="--c:var(--a)"><b>구간 추천</b><span>긴 영상이면 15~45초짜리 후보 3~5개를 이유와 함께 보여줘요</span><small>직접 고르기</small></li>
+   <li style="--c:var(--r)"><b>세로 변환</b><span>사람이 나오면 가운데를 잘라내고, 화면 녹화면 위아래에 제목을 넣어요</span></li>
+   <li style="--c:var(--r)"><b>자막 입히기</b><span>큰 글씨에 말하는 단어를 노랗게 강조하고, 인스타 버튼에 가리지 않게 배치해요</span></li>
+   <li style="--c:var(--g)"><b>배경음악</b><span>원하면 무료 음악을 깔고, 말할 때는 음악 소리를 자동으로 줄여요</span></li>
+   <li style="--c:var(--b)"><b>내보내기</b><span>올릴 mp4와 캡션·해시태그 텍스트를 output 폴더에 저장해요</span></li>
+  </ol>
+  <div class="legend"><span style="--c:var(--b)">준비와 마무리</span><span style="--c:var(--g)">소리와 음악</span><span style="--c:var(--a)">내용 고르기</span><span style="--c:var(--r)">화면</span></div>
+ </div>
+</section>
+
+<section class="band dark" id="setup">
+ <div class="wrap">
+  <h2>설치는 처음 한 번, 20분 정도면 끝나요</h2>
+  <div class="pick" role="group" aria-label="운영체제 선택"><button type="button" data-os="mac">맥</button><button type="button" data-os="win">윈도우</button><button type="button" data-os="linux">리눅스</button></div>
+  <p class="sub">검은 상자의 명령은
+   <span class="os mac"><b>터미널</b> 앱(Spotlight에서 “터미널” 검색)에</span>
+   <span class="os win"><b>PowerShell</b>(시작 메뉴에서 “PowerShell” 검색)에</span>
+   <span class="os linux"><b>터미널</b>에</span>
+   붙여넣고 Enter를 누르면 돼요. 오른쪽 위 복사 버튼을 쓰세요.</p>
+  <ol class="steps">
+   <li class="os mac win"><div><h3>Claude 데스크톱 앱 설치</h3><p><a href="https://claude.ai/download">claude.ai/download</a>에서 앱을 받아 로그인하고, 창 위쪽의 <b>Code</b> 탭을 열어 두세요. 쇼츠 작업은 전부 여기서 해요.</p></div></li>
+   <li class="os win"><div><h3>Git 설치</h3><p>윈도우에서 Claude가 명령을 실행하려면 Git이 필요해요. 이미 있으면 건너뛰세요.</p>
+    <div class="code"><pre>winget install --id Git.Git -e</pre></div></div></li>
+   <li class="os linux"><div><h3>Claude Code 설치</h3><p>리눅스용 데스크톱 앱은 없어서 터미널용 Claude Code를 써요. 설치 후 처음 실행할 때 Claude 계정으로 로그인해요.</p>
+    <div class="code"><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div></div></li>
+   <li class="os mac"><div><h3>Homebrew 설치</h3><p>맥에 무료 도구를 깔아 주는 관리자예요. 이미 있으면 건너뛰세요.</p>
+    <div class="code"><pre>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</pre></div>
+    <p class="note">설치가 끝나면 화면에 <b>Next steps</b> 아래로 명령이 두세 줄 나와요. 그 줄들도 그대로 복사해서 실행해야 다음 단계가 동작해요.</p></div></li>
+   <li class="os mac"><div><h3>영상 도구 설치</h3><p>ffmpeg는 자르기·변환·소음 제거·자막 입히기를, uv는 받아쓰기 도구 설치를 맡아요. 맥은 자막 기능이 들어 있는 <b>ffmpeg-full</b>을 깔아야 해요.</p>
+    <div class="code"><pre>brew install ffmpeg-full uv</pre></div></div></li>
+   <li class="os win"><div><h3>영상 도구 설치</h3><p>ffmpeg는 자르기·변환·소음 제거를, uv는 받아쓰기 도구 설치를 맡아요.</p>
+    <div class="code"><pre>winget install --id Gyan.FFmpeg -e
+winget install --id astral-sh.uv -e</pre></div>
+    <p class="note">설치가 끝나면 PowerShell 창을 닫고 새로 열어야 방금 깐 도구를 찾아요.</p></div></li>
+   <li class="os linux"><div><h3>영상 도구 설치</h3><p>ffmpeg는 자르기·변환·소음 제거를, uv는 받아쓰기 도구 설치를 맡아요. 아래는 Ubuntu·Debian 기준이고, 다른 배포판은 패키지 관리자로 ffmpeg를 설치하면 돼요.</p>
+    <div class="code"><pre>sudo apt update && sudo apt install -y ffmpeg
+curl -LsSf https://astral.sh/uv/install.sh | sh</pre></div>
+    <p class="note">설치가 끝나면 터미널을 닫고 새로 열어 주세요.</p></div></li>
+   <li><div><h3>받아쓰기 도구 설치</h3>
+    <p class="os mac">무료 Whisper예요. 한국어 자막이 여기서 나와요. 칩에 따라 둘 중 하나만 실행하세요. 칩은 애플 메뉴 → 이 Mac에 관하여에서 볼 수 있어요.</p>
+    <p class="os win linux">무료 Whisper(faster-whisper)예요. 한국어 자막이 여기서 나와요.</p>
+    <div class="code os mac"><pre># M1·M2·M3·M4 칩 (Apple Silicon)
+uv tool install mlx-whisper
+uv tool update-shell</pre></div>
+    <div class="code os mac"><pre># 인텔 칩
+uv tool install whisper-ctranslate2
+uv tool update-shell</pre></div>
+    <div class="code os win linux"><pre>uv tool install whisper-ctranslate2
+uv tool update-shell</pre></div>
+    <p class="note">끝나면 창을 새로 열어 주세요. 처음 받아쓰기를 할 때 음성 인식 모델(1~3GB)을 한 번 내려받느라 몇 분 걸려요.<span class="os win linux"> NVIDIA 그래픽카드가 있으면 Claude에게 “받아쓰기 GPU로 돌리게 설정해줘”라고 하면 훨씬 빨라져요.</span></p></div></li>
+   <li><div><h3>쇼츠 메이커 스킬 받기</h3><p>GitHub에 있는 쇼츠 메이커를 Claude의 스킬 폴더로 바로 받아요. Claude가 이 폴더를 보고 쇼츠 만드는 법을 알게 돼요. 자막 폰트(무료 Pretendard)도 같이 들어 있어요.</p>
+    <div class="code os mac linux"><pre>git clone https://github.com/gloriouslegacy/shorts-maker.git ~/.claude/skills/shorts-maker</pre></div>
+    <div class="code os win"><pre>git clone https://github.com/gloriouslegacy/shorts-maker.git "$HOME\.claude\skills\shorts-maker"</pre></div>
+    <p class="note">새 버전이 나오면 아래 한 줄로 업데이트해요. 맥에서 git을 처음 쓰면 개발자 도구 설치 창이 뜰 수 있는데, 설치를 누르면 돼요.</p>
+    <div class="code os mac linux"><pre>git -C ~/.claude/skills/shorts-maker pull</pre></div>
+    <div class="code os win"><pre>git -C "$HOME\.claude\skills\shorts-maker" pull</pre></div></div></li>
+   <li><div><h3>작업 폴더 만들기</h3><p>원본은 <code>input</code>에, 완성본은 <code>output</code>에 모여요. <code>bgm</code>에는 직접 받은 배경음악을 넣어 두면 돼요(없어도 돼요).</p>
+    <div class="code os mac linux"><pre>mkdir -p ~/Shorts/input ~/Shorts/output ~/Shorts/bgm</pre></div>
+    <div class="code os win"><pre>New-Item -ItemType Directory -Force "$HOME\Shorts\input","$HOME\Shorts\output","$HOME\Shorts\bgm" | Out-Null</pre></div></div></li>
+   <li><div><h3>Claude에게 점검받기</h3>
+    <p class="os mac win">Claude 앱 Code 탭에서 새 세션을 열고 폴더로 <b>Shorts</b>를 고른 뒤 이렇게 보내세요. 빠진 게 있으면 Claude가 설치까지 해 줘요.</p>
+    <p class="os linux">Shorts 폴더에서 Claude Code를 실행한 뒤 이렇게 보내세요. 빠진 게 있으면 Claude가 설치까지 해 줘요. 다음부터도 이 두 줄로 시작하면 돼요.</p>
+    <div class="code os linux"><pre>cd ~/Shorts && claude</pre></div>
+    <div class="code prompt"><pre>쇼츠 메이커 쓸 준비가 됐는지 점검해줘. 빠진 도구가 있으면 설치해줘.</pre></div>
+    <p class="note">Claude가 명령을 실행해도 되는지 물어보면 내용을 보고 허용하면 돼요. 처음엔 몇 번 물어봐요.</p></div></li>
+   <li class="opt"><div><h3>필요할 때만: 강한 소음 제거, 음악 분리</h3><p>바람·차 소리가 아주 심하거나 매장 음악이 크게 깔린 영상용 도구예요. 기본 소음 제거로 부족할 때 Claude에게 맡기면 돼요.</p>
+    <div class="code prompt"><pre>강한 소음 제거용 DeepFilterNet이랑 음악 분리용 Demucs 설치해줘.</pre></div></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="input">
+ <div class="wrap">
+  <h2>영상은 input 폴더에 넣고, 파일 이름으로 알려 주면 돼요</h2>
+  <div class="pick" role="group" aria-label="운영체제 선택"><button type="button" data-os="mac">맥</button><button type="button" data-os="win">윈도우</button><button type="button" data-os="linux">리눅스</button></div>
+  <p class="sub">mp4, mov 모두 돼요. 폰으로 찍은 영상도 그대로 쓰면 돼요.</p>
+  <div class="two">
+   <div class="box"><h3>영상을 컴퓨터로 옮기기</h3>
+    <ul>
+     <li class="os mac"><b>아이폰 영상</b>: 사진 앱에서 공유 → AirDrop → 내 맥. 다운로드 폴더에 온 파일을 <code>Shorts/input</code>으로 옮겨요.</li>
+     <li class="os win"><b>폰 영상</b>: USB 케이블로 연결해서 복사하거나, 구글 드라이브·OneDrive 같은 클라우드에 올렸다가 받아서 <code>Shorts\input</code>에 넣어요.</li>
+     <li class="os linux"><b>폰 영상</b>: USB 케이블로 복사하거나, 안드로이드라면 KDE Connect·클라우드 드라이브로 받아서 <code>Shorts/input</code>에 넣어요.</li>
+     <li class="os win linux">메신저로 보내면 화질이 깎여요. 꼭 <b>원본 파일</b>로 옮기세요.</li>
+     <li class="os mac"><b>화면 녹화</b>: <code>⌘ Shift 5</code> → 전체 또는 선택 영역 녹화. 옵션에서 마이크를 켜고 설명하면서 녹화하면 그 말이 자막이 돼요.</li>
+     <li class="os win"><b>화면 녹화</b>: 윈도우 11 캡처 도구에서 <code>Win Shift R</code> → 영역 선택 → 녹화. 마이크를 켜고 설명하면서 녹화하면 그 말이 자막이 돼요.</li>
+     <li class="os linux"><b>화면 녹화</b>: 무료 OBS Studio나 데스크톱 기본 녹화 기능(GNOME은 Print Screen → 녹화)을 쓰고, 마이크를 켜고 설명하면 그 말이 자막이 돼요.</li>
+     <li><b>파일 이름</b>은 <code>cafe_1215.mov</code>처럼 짧게 지으면 부르기 편해요.</li>
+    </ul></div>
+   <div class="box"><h3>Claude에게 영상 알려 주기</h3>
+    <ul>
+     <li>채팅창에 <code>@</code>를 치고 파일을 고르면 <code>@input/cafe_1215.mov</code>처럼 들어가요.</li>
+     <li>그냥 “input에 있는 cafe 영상”이라고 써도 찾아요.</li>
+     <li>영상 속 이름이나 전문 용어를 미리 알려 주면 자막 오타가 줄어요.</li>
+     <li>긴 영상은 소음 제거와 받아쓰기에 몇 분 걸려요. 그동안 <span class="os mac win">앱을</span><span class="os linux">터미널을</span> 닫지 마세요.</li>
+    </ul></div>
+  </div>
+ </div>
+</section>
+<section class="band dark" id="music">
+ <div class="wrap">
+  <h2>배경음악은 공짜로, 저작권 걱정 없이</h2>
+  <p class="sub">“배경음악 넣어줘”라고만 하면 돼요. 말하는 동안엔 음악이 알아서 작아지고, 처음과 끝은 부드럽게 들어오고 나가요.</p>
+  <div class="two">
+   <div>
+    <h3>그 자리에서 만드는 음악</h3>
+    <p>쇼츠 메이커가 음악을 직접 합성해요. 녹음이나 샘플을 쓰지 않아서 주인이 없는 음악이라, 어디에 올려도 저작권 신고가 걸리지 않아요. “다른 느낌으로”라고 하면 조와 멜로디가 바뀌어요.</p>
+    <div class="moods">
+     <div style="--c:var(--b)"><b>잔잔하게</b><span>부드러운 화음, 드럼 없음. 설명 영상, 풍경</span></div>
+     <div style="--c:var(--r)"><b>신나게</b><span>밝은 코드와 가벼운 비트. 운동, 제품 소개, 브이로그</span></div>
+     <div style="--c:var(--a)"><b>로파이</b><span>따뜻한 재즈 코드, 붐뱁 비트, 지직거리는 LP 소리. 카페, 공부, 일상</span></div>
+    </div>
+   </div>
+   <div class="box"><h3>내가 고른 무료 음악 쓰기</h3>
+    <p>아래 사이트에서 받은 곡을 <code>Shorts/bgm</code> 폴더에 넣고 “bgm 폴더 곡으로 넣어줘”라고 하면 돼요.</p>
+    <ul>
+     <li><b>YouTube 오디오 보관함</b>: YouTube 스튜디오 → 오디오 보관함. 무료예요. 출처 표시가 필요한 곡은 캡션에 크레딧을 적어 주세요.</li>
+     <li><b>Pixabay Music</b>: 무료이고 출처 표시도 필요 없어요. 가끔 저작권 신고가 와도 라이선스 페이지로 이의 제기할 수 있어요.</li>
+     <li><b>Free Music Archive</b>: 곡마다 라이선스가 달라요. CC0나 CC BY만 고르세요.</li>
+    </ul>
+    <p class="note">아이돌 노래 같은 유명한 곡은 넣지 마세요. 그런 곡은 업로드한 뒤 인스타·틱톡 앱 안의 음악 기능으로 넣어야 안전해요.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="examples">
+ <div class="wrap">
+  <h2>이렇게 말하면 돼요: 상황별 프롬프트</h2>
+  <p class="sub">노란 상자를 복사해서 파일 이름만 바꿔 쓰세요. 아래 파일 이름과 제목은 예시예요.</p>
+  <div class="ex">
+   <article style="--c:var(--a)"><span class="k">긴 영상 → 쇼츠 여러 개</span><h3>브이로그에서 좋은 장면만 뽑기</h3>
+    <div class="code prompt"><pre>@input/vlog_1215.mp4 이 영상에서 릴스로 쓸 만한 구간 추천해줘. 30초 안팎으로.</pre></div>
+    <p class="then">후보 목록이 오면 <b>“2번이랑 4번으로 만들어줘”</b>라고 답하면 그 둘만 만들어요.</p></article>
+
+   <article style="--c:var(--r)"><span class="k">화면 녹화 · 앱 데모</span><h3>앱 사용법을 세로 영상으로</h3>
+    <div class="code prompt"><pre>@input/demo.mov 화면 녹화야. 위쪽에 "단축키 하나로 끝" 제목 넣고 세로 쇼츠로 만들어줘. 키보드랑 마우스 클릭 소리는 지워줘.</pre></div>
+    <p class="then">원본 화면은 가운데에 크게, 위에는 제목, 아래에는 자막이 들어가요.</p></article>
+
+   <article style="--c:var(--g)"><span class="k">세로 영상 · 야외</span><h3>바람 소리 심한 영상에 자막만</h3>
+    <div class="code prompt"><pre>@input/hike.mov 세로로 찍은 거라 자르지 말고 자막만 입혀줘. 바람 소리가 심하니까 소음 제거는 강하게.</pre></div>
+    <p class="then">기본 제거로 부족하면 DeepFilterNet으로 한 번 더 처리해요.</p></article>
+
+   <article style="--c:var(--g)"><span class="k">음악이 깔린 영상</span><h3>매장 음악 빼고 목소리만</h3>
+    <div class="code prompt"><pre>@input/market.mp4 뒤에 매장 음악이 커. 목소리만 남기고 자막 넣어서 쇼츠로 만들어줘.</pre></div>
+    <p class="then">Demucs로 목소리를 따로 분리해요. 옆 사람 말소리까지 완벽히 지우지는 못해요.</p></article>
+
+   <article style="--c:var(--g)"><span class="k">배경음악</span><h3>말할 땐 작게, 쉴 땐 크게</h3>
+    <div class="code prompt"><pre>@input/cafe_1215.mov 자막 쇼츠로 만들고 로파이 느낌 배경음악 깔아줘.</pre></div>
+    <p class="then">음악이 크면 <b>“음악 좀 더 작게”</b>, 다른 곡을 원하면 <b>“bgm 폴더 곡으로 바꿔줘”</b>라고 하면 돼요.</p></article>
+
+   <article style="--c:var(--r)"><span class="k">말 없는 영상</span><h3>운동·요리·풍경 영상</h3>
+    <div class="code prompt"><pre>@input/gym_1216.mp4 말 없는 운동 영상이야. 제목은 "오늘의 하체 루틴", 신나는 배경음악 넣고 원래 소리는 작게 남겨줘.</pre></div>
+    <p class="then">말이 없으면 자막 대신 제목과 음악으로 만들어요. 영상이 옆으로 누워 있으면 바로 세워 줘요.</p></article>
+
+   <article style="--c:var(--b)"><span class="k">자막 고치기</span><h3>틀린 단어 바로잡고 다시 만들기</h3>
+    <div class="code prompt"><pre>방금 만든 쇼츠 자막에서 "클로드"를 "Claude"로, "성수"를 "성수동"으로 고쳐서 다시 만들어줘.</pre></div>
+    <p class="then">받아쓰기는 다시 하지 않고 자막만 고쳐 다시 렌더해서 금방 끝나요.</p></article>
+
+   <article style="--c:var(--a)"><span class="k">스타일 바꾸기</span><h3>강조 색과 글씨 크기 조정</h3>
+    <div class="code prompt"><pre>강조 색을 노란색 말고 하늘색으로 바꾸고, 자막 글씨를 조금 작게 해서 다시 만들어줘.</pre></div>
+    <p class="then">마음에 드는 스타일은 “앞으로 이 스타일로 해줘”라고 하면 계속 써요.</p></article>
+
+   <article style="--c:var(--r)"><span class="k">여러 개 한꺼번에</span><h3>input 폴더 전부 처리</h3>
+    <div class="code prompt"><pre>input 폴더에 있는 영상 전부 하나씩 자막 쇼츠로 만들어줘. 1분 넘는 건 구간 추천부터 보여줘.</pre></div>
+    <p class="then">짧은 영상은 바로 만들고, 긴 영상만 멈춰서 물어봐요.</p></article>
+
+   <article style="--c:var(--b)"><span class="k">캡션 쓰기</span><h3>올릴 글과 해시태그</h3>
+    <div class="code prompt"><pre>방금 만든 쇼츠 인스타 캡션 써줘. 친근한 말투로 두세 줄, 첫 줄은 궁금하게, 해시태그는 5개.</pre></div>
+    <p class="then">캡션은 output 폴더의 <code>_caption.txt</code> 파일에도 저장돼요.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="upload">
+ <div class="wrap">
+  <h2>완성본은 output에 세 개씩 생겨요</h2>
+  <div class="two">
+   <div>
+    <p>이름은 원본 이름 뒤에 번호가 붙어요. 올릴 때는 mp4와 캡션만 쓰면 돼요.</p>
+<div class="tree">Shorts/output/
+  vlog_1215_short2.mp4          <i>← 올릴 영상 (1080×1920, 30fps)</i>
+  vlog_1215_short2_caption.txt  <i>← 캡션 + 해시태그</i>
+  vlog_1215_short2.srt          <i>← 자막 원본 (수정·재사용용)</i></div>
+   </div>
+   <div class="box"><h3>유튜브 쇼츠, 틱톡에도 그대로</h3><p>같은 mp4를 그대로 올리면 돼요. 세 곳 모두 9:16 세로 영상이고, 자막은 셋 다 버튼에 가리지 않는 위치에 들어가요.</p><p class="note">인스타에서 음악을 추가하면 원래 목소리가 작아질 수 있어요. 음악을 넣을 거면 음량을 낮게 두세요.</p></div>
+  </div>
+  <h3 style="margin-top:34px">인스타 릴스 올리기</h3>
+  <ol class="flow">
+   <li><b>폰으로 보내기</b><span class="os mac">mp4 파일을 AirDrop으로 아이폰에 보내요</span><span class="os win linux">mp4 파일을 USB나 클라우드 드라이브로 폰에 옮겨요</span></li>
+   <li><b>릴스 만들기</b>인스타 앱 ＋ → 릴스 → 방금 받은 영상 선택</li>
+   <li><b>자동 자막 끄기</b>자막이 이미 들어 있으니 인스타 자막 스티커는 쓰지 않아요</li>
+   <li><b>커버 고르기</b>훅 문장이 보이는 장면을 커버로 골라요</li>
+   <li><b>캡션 붙여넣고 공유</b>caption.txt 내용을 붙여넣고 공유</li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <h2>막히면 여기부터 보세요</h2>
+  <details><summary>처음 만들 때 엄청 오래 걸려요</summary><p>첫 받아쓰기 때 음성 인식 모델(1~3GB)을 내려받아서 그래요. 두 번째부터는 훨씬 빨라요.</p></details>
+  <details><summary>“command not found” 같은 오류가 나요</summary><p>도구가 덜 깔렸거나, 설치 뒤 터미널(윈도우는 PowerShell) 창을 새로 열지 않았을 때 나요. 맥은 Homebrew의 Next steps 줄을 빼먹었을 때도 그래요. Claude에게 “쇼츠 메이커 쓸 준비가 됐는지 점검해줘”라고 보내면 Claude가 원인을 찾아 고쳐 줘요.</p></details>
+  <details><summary>영상이 옆으로 누워서 나와요</summary><p>폰 화면 회전 잠금을 켜고 찍으면 생겨요. “영상이 옆으로 누워 있어, 바로 세워줘”라고 하면 돌려서 다시 만들어요.</p></details>
+  <details><summary>말 안 한 문장이 자막에 나와요</summary><p>받아쓰기 도구가 조용한 구간에서 “다음 영상에서 만나요” 같은 말을 지어낼 때가 있어요. 쇼츠 메이커가 대부분 걸러 내지만, 남아 있으면 “그 문장 자막에서 빼줘”라고 하세요.</p></details>
+  <details><summary>자막에 이름이나 용어가 자꾸 틀려요</summary><p>시킬 때 “고유명사: 성수동, Claude, 라떼아트”처럼 미리 알려 주세요. 이미 만든 영상은 “자막에서 A를 B로 고쳐서 다시 만들어줘”라고 하면 돼요.</p></details>
+  <details><summary>소음을 지웠더니 목소리가 먹먹해졌어요</summary><p>“소음 제거 약하게 해서 다시 만들어줘”라고 하세요. 소음이 거의 없는 영상이면 “소음 제거 없이”라고 해도 돼요.</p></details>
+  <details><summary>옆 사람 말소리가 남아요</summary><p>무료 도구로는 다른 사람 목소리만 골라서 지우기 어려워요. 음악은 꽤 잘 빠지지만 사람 목소리는 남을 수 있어요. 찍을 때 마이크를 입 가까이 두는 게 제일 확실해요.</p></details>
+  <details><summary>받아쓰기가 너무 느려요</summary><p>Apple Silicon 맥은 전용 도구(mlx-whisper)라 빨라요. 윈도우·리눅스·인텔 맥은 기본으로 CPU를 써서 10분짜리 영상이면 몇 분 이상 걸릴 수 있어요. NVIDIA 그래픽카드가 있으면 “받아쓰기 GPU로 돌리게 설정해줘”, 없으면 “받아쓰기 모델 작은 걸로 바꿔줘”라고 하세요. 작은 모델은 빠른 대신 오타가 조금 늘어요.</p></details>
+  <details><summary>윈도우에서 경로나 한글 파일 이름 오류가 나요</summary><p>파일·폴더 이름은 영문과 숫자로, 띄어쓰기 없이 지으면 가장 안전해요. 그래도 오류가 나면 오류 문구를 그대로 Claude에게 보여 주면 돼요.</p></details>
+  <details><summary>돈이 드는 부분이 있나요?</summary><p>영상 도구, 폰트, 배경음악은 전부 무료예요. 쓰는 건 Claude 플랜 사용량뿐이에요. 긴 영상을 여러 개 처리하면 사용량이 늘 수 있어요.</p></details>
+  <details><summary>영상이 외부로 올라가나요?</summary><p>영상과 음성 파일은 내 컴퓨터 안에서만 처리돼요. 구간 추천과 캡션 작성을 위해 받아쓴 글자만 Claude가 읽어요.</p></details>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">소스와 스킬 파일: <a href="https://github.com/gloriouslegacy/shorts-maker">github.com/gloriouslegacy/shorts-maker</a>. 쇼츠 메이커는 ffmpeg, Whisper(mlx-whisper · faster-whisper), Pretendard 같은 무료·오픈소스 도구로 동작해요. 플랫폼 화면 규격은 바뀔 수 있으니 올리기 전에 한 번 미리보기로 확인하세요.</div></footer>
+
+<script>
+{
+ for (const box of document.querySelectorAll('.code')) {
+  const b = document.createElement('button');
+  b.className = 'cp'; b.type = 'button'; b.textContent = '복사';
+  b.addEventListener('click', async () => {
+   const t = box.querySelector('pre').textContent;
+   try { await navigator.clipboard.writeText(t); b.textContent = '복사됨'; }
+   catch (e) { const r = document.createRange(); r.selectNodeContents(box.querySelector('pre')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = '선택됨'; }
+   setTimeout(() => { b.textContent = '복사'; }, 1600);
+  });
+  box.appendChild(b);
+ }
+ const ua = navigator.userAgent;
+ let os = /Windows/.test(ua) ? 'win' : /Linux/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac';
+ try { os = localStorage.getItem('os') || os; } catch (e) {}
+ const btns = document.querySelectorAll('.pick button');
+ const set = v => {
+  document.body.dataset.os = v;
+  for (const x of btns) x.setAttribute('aria-pressed', x.dataset.os === v ? 'true' : 'false');
+ };
+ for (const x of btns) x.addEventListener('click', () => {
+  set(x.dataset.os);
+  try { localStorage.setItem('os', x.dataset.os); } catch (e) {}
+ });
+ set(os);
+}
+</script>
+</body>
+</html>
