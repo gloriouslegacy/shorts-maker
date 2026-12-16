@@ -1,3 +1,8 @@
+<p align="right">
+  <a href="README.md"><img alt="한국어" src="https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-2ea44f?style=for-the-badge"></a>
+  <a href="README.en.md"><img alt="English" src="https://img.shields.io/badge/English-8b949e?style=for-the-badge"></a>
+</p>
+
 # shorts-maker
 
 찍어둔 영상을 인스타 릴스·유튜브 쇼츠·틱톡에 바로 올릴 수 있는 9:16 세로 영상으로 만들어 주는 [Claude](https://claude.ai) 스킬이에요. 도구는 전부 무료이고, 영상은 내 컴퓨터 밖으로 나가지 않아요.
@@ -35,6 +40,12 @@ git clone https://github.com/gloriouslegacy/shorts-maker.git "$HOME\.claude\skil
 |---|---|---|---|
 | ffmpeg | `brew install ffmpeg-full` | `winget install Gyan.FFmpeg` | `apt install ffmpeg` |
 | 받아쓰기 | mlx-whisper (M 칩), faster-whisper (인텔) | faster-whisper | faster-whisper |
+
+Claude 데스크톱 앱에서는 **Code** 탭에서 영상 파일을 채팅 입력창으로 끌어다 놓으면 돼요. 일반 채팅에서는 내 컴퓨터의 도구를 쓸 수 없어요.
+
+## Pro 플랜 사용량
+
+소음 제거, 받아쓰기, 렌더링은 내 컴퓨터에서 돌아가서 Claude 사용량을 쓰지 않고, 대화에만 사용량이 들어요. 2026년 12월에 Opus로 재서 Pro 기준으로 환산하면, 자동 모드로 쇼츠 1개에 5시간 한도의 약 3.5%(5시간에 25개 정도)가 들어요. 영상 묶음마다 새 세션을 열고 한 번에 시키면 덜 들어요. 자세한 표는 [가이드](https://gloriouslegacy.github.io/shorts-maker/#usage)에 있어요.
 
 ## 구성
 
