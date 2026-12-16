@@ -100,6 +100,10 @@ body[data-os=mac] .os:not(.mac),body[data-os=win] .os:not(.win),body[data-os=lin
 .dec dt{font-weight:700}
 .dec dd{margin:0;color:var(--mut)}
 @media(max-width:420px){.dec{grid-template-columns:minmax(0,1fr)}.dec dd{margin-bottom:6px}}
+ol.drop{margin:8px 0 0;padding-left:22px}ol.drop li{margin-bottom:6px}
+.ex1{margin:12px 0 14px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+.ex1 span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.ex1 code{background:none;padding:0;font-size:14px}
 /* faq */
 details{border-bottom:1px solid var(--ln);padding:6px 0}
 summary{cursor:pointer;font-weight:700;font-size:17px;padding:10px 0;min-height:44px;list-style-position:outside}
@@ -240,45 +244,56 @@ uv tool update-shell</pre></div>
 
 <section class="band" id="input">
  <div class="wrap">
-  <h2>영상은 input 폴더에 넣고, 파일 이름으로 알려 주면 돼요</h2>
+  <h2>영상은 채팅창에 끌어다 놓기만 하면 돼요</h2>
   <div class="pick" role="group" aria-label="운영체제 선택"><button type="button" data-os="mac">맥</button><button type="button" data-os="win">윈도우</button><button type="button" data-os="linux">리눅스</button></div>
-  <p class="sub">mp4, mov 모두 돼요. 폰으로 찍은 영상도 그대로 쓰면 돼요.</p>
+  <p class="sub">다운로드 폴더든 바탕화면이든 영상이 어디 있어도 괜찮아요. Claude가 <code>Shorts/input</code> 폴더로 복사해서 작업하고, 원본은 그대로 둬요. mp4, mov 모두 되고, 폰으로 찍은 영상도 그대로 쓰면 돼요.</p>
   <div class="two">
-   <div class="box"><h3>영상을 컴퓨터로 옮기기</h3>
+   <div class="box"><h3>Claude에게 영상 주기</h3>
+    <ol class="drop">
+     <li class="os mac win">Claude 앱의 <b>Code</b> 탭에서 Shorts 폴더로 세션을 열어요.</li>
+     <li class="os mac"><b>Finder</b>에서 영상 파일을 Claude 채팅 입력창으로 끌어다 놓아요. 파일 위치가 메시지에 들어가요.</li>
+     <li class="os win"><b>파일 탐색기</b>에서 영상 파일을 Claude 채팅 입력창으로 끌어다 놓아요. 파일 위치가 메시지에 들어가요.</li>
+     <li class="os linux">터미널에서 <code>cd ~/Shorts && claude</code>로 시작해요.</li>
+     <li class="os linux">파일 관리자에서 영상 파일을 터미널 창으로 끌어다 놓으면 파일 경로가 입력돼요.</li>
+     <li>이어서 “알아서 쇼츠로 만들어줘”처럼 할 말을 쓰고 보내요.</li>
+    </ol>
+    <div class="ex1"><span>보내는 메시지 모양</span><code class="os mac">@"/Users/나/Downloads/IMG_2019.mp4" 알아서 쇼츠로 만들어줘</code><code class="os win">@"C:\Users\나\Downloads\IMG_2019.mp4" 알아서 쇼츠로 만들어줘</code><code class="os linux">/home/나/Downloads/IMG_2019.mp4 알아서 쇼츠로 만들어줘</code></div>
     <ul>
-     <li class="os mac"><b>아이폰 영상</b>: 사진 앱에서 공유 → AirDrop → 내 맥. 다운로드 폴더에 온 파일을 <code>Shorts/input</code>으로 옮겨요.</li>
-     <li class="os win"><b>폰 영상</b>: USB 케이블로 연결해서 복사하거나, 구글 드라이브·OneDrive 같은 클라우드에 올렸다가 받아서 <code>Shorts\input</code>에 넣어요.</li>
-     <li class="os linux"><b>폰 영상</b>: USB 케이블로 복사하거나, 안드로이드라면 KDE Connect·클라우드 드라이브로 받아서 <code>Shorts/input</code>에 넣어요.</li>
-     <li class="os win linux">메신저로 보내면 화질이 깎여요. 꼭 <b>원본 파일</b>로 옮기세요.</li>
+     <li>영상 여러 개를 한꺼번에 끌어다 놓아도 돼요.</li>
+     <li>이미 <code>input</code> 폴더에 있는 영상은 <code>@</code>를 치고 골라도 되고, “input에 있는 cafe 영상”처럼 말로 해도 찾아요.</li>
+     <li class="os mac win"><b>일반 채팅 말고 꼭 Code 탭</b>에서 하세요. 일반 채팅에 올린 영상은 내 컴퓨터의 도구로 처리할 수 없어요.</li>
+     <li>영상 속 이름이나 전문 용어를 같이 알려 주면 자막 오타가 줄어요.</li>
+     <li>긴 영상은 소음 제거와 받아쓰기에 몇 분 걸려요. 그동안 <span class="os mac win">앱을</span><span class="os linux">터미널을</span> 닫지 마세요.</li>
+    </ul></div>
+   <div class="box"><h3>폰 영상을 컴퓨터로 옮기기</h3>
+    <ul>
+     <li class="os mac"><b>아이폰 영상</b>: 사진 앱에서 공유 → AirDrop → 내 맥. 다운로드 폴더에 온 파일을 그대로 끌어다 놓으면 돼요.</li>
+     <li class="os win"><b>폰 영상</b>: USB 케이블로 연결해서 복사하거나, 구글 드라이브·OneDrive 같은 클라우드에 올렸다가 받아요.</li>
+     <li class="os linux"><b>폰 영상</b>: USB 케이블로 복사하거나, 안드로이드라면 KDE Connect·클라우드 드라이브로 받아요.</li>
+     <li>메신저로 보내면 화질이 깎여요. 꼭 <b>원본 파일</b>로 옮기세요.</li>
      <li class="os mac"><b>화면 녹화</b>: <code>⌘ Shift 5</code> → 전체 또는 선택 영역 녹화. 옵션에서 마이크를 켜고 설명하면서 녹화하면 그 말이 자막이 돼요.</li>
      <li class="os win"><b>화면 녹화</b>: 윈도우 11 캡처 도구에서 <code>Win Shift R</code> → 영역 선택 → 녹화. 마이크를 켜고 설명하면서 녹화하면 그 말이 자막이 돼요.</li>
      <li class="os linux"><b>화면 녹화</b>: 무료 OBS Studio나 데스크톱 기본 녹화 기능(GNOME은 Print Screen → 녹화)을 쓰고, 마이크를 켜고 설명하면 그 말이 자막이 돼요.</li>
-     <li><b>파일 이름</b>은 <code>cafe_1215.mov</code>처럼 짧게 지으면 부르기 편해요.</li>
-    </ul></div>
-   <div class="box"><h3>Claude에게 영상 알려 주기</h3>
-    <ul>
-     <li>채팅창에 <code>@</code>를 치고 파일을 고르면 <code>@input/cafe_1215.mov</code>처럼 들어가요.</li>
-     <li>그냥 “input에 있는 cafe 영상”이라고 써도 찾아요.</li>
-     <li>영상 속 이름이나 전문 용어를 미리 알려 주면 자막 오타가 줄어요.</li>
-     <li>긴 영상은 소음 제거와 받아쓰기에 몇 분 걸려요. 그동안 <span class="os mac win">앱을</span><span class="os linux">터미널을</span> 닫지 마세요.</li>
     </ul></div>
   </div>
  </div>
 </section>
+
 <section class="band dark" id="auto">
  <div class="wrap">
   <h2>제일 쉬운 방법: 영상 넣고 “알아서”</h2>
   <p class="sub">이렇게 말하면 중간에 묻지 않고 끝까지 만들어요. 다 만든 뒤에 무엇을 어떻게 골랐는지 알려 주니, 마음에 안 드는 것만 말로 고치면 돼요.</p>
   <div class="two">
    <div class="autop">
-    <h3>영상 하나</h3>
-    <div class="code prompt"><pre>@input/today.mp4 알아서 쇼츠로 만들어줘.</pre></div>
+    <h3>영상 하나: 끌어다 놓고 한마디</h3>
+    <div class="code prompt"><pre>알아서 쇼츠로 만들어줘.</pre></div>
+    <p class="note">영상 파일을 채팅창에 끌어다 놓은 다음 이 말을 붙여서 보내요.</p>
     <h3>새로 넣은 영상 전부</h3>
     <div class="code prompt"><pre>input 폴더에 새로 넣은 영상 전부 알아서 쇼츠로 만들어줘.</pre></div>
     <p class="note">이미 쇼츠로 만든 영상은 건너뛰어요.</p>
     <h3>긴 영상에서 여러 개</h3>
-    <div class="code prompt"><pre>@input/talk.mp4 알아서 쇼츠 3개 뽑아줘.</pre></div>
-    <p class="note">파일 이름은 예시예요. 고칠 때는 “음악 빼줘”, “다른 구간으로”, “제목을 ○○로 바꿔줘”처럼 말하면 돼요. “앞으로 이 스타일로 해줘”라고 하면 다음 자동 작업에도 그대로 써요.</p>
+    <div class="code prompt"><pre>알아서 쇼츠 3개 뽑아줘.</pre></div>
+    <p class="note">이것도 영상을 끌어다 놓고 보내요. 고칠 때는 “음악 빼줘”, “다른 구간으로”, “제목을 ○○로 바꿔줘”처럼 말하면 돼요. “앞으로 이 스타일로 해줘”라고 하면 다음 자동 작업에도 그대로 써요.</p>
    </div>
    <div class="box"><h3>Claude가 알아서 정하는 것</h3>
     <dl class="dec">
@@ -323,7 +338,7 @@ uv tool update-shell</pre></div>
 <section class="band dark" id="examples">
  <div class="wrap">
   <h2>이렇게 말하면 돼요: 상황별 프롬프트</h2>
-  <p class="sub">노란 상자를 복사해서 파일 이름만 바꿔 쓰세요. 아래 파일 이름과 제목은 예시예요.</p>
+  <p class="sub">노란 상자를 복사해서 쓰세요. <code>@input/…</code> 부분 대신 영상을 끌어다 놓아도 돼요. 아래 파일 이름과 제목은 예시예요.</p>
   <div class="ex">
    <article style="--c:var(--a)"><span class="k">긴 영상 → 쇼츠 여러 개</span><h3>브이로그에서 좋은 장면만 뽑기</h3>
     <div class="code prompt"><pre>@input/vlog_1215.mp4 이 영상에서 릴스로 쓸 만한 구간 추천해줘. 30초 안팎으로.</pre></div>

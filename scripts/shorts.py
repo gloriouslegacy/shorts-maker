@@ -9,6 +9,7 @@ Subcommands
   bgm       synthesize a royalty-free music loop
   preview   grab a still from a finished short to check the layout
   pending   list videos in <Shorts>/input that have no short in output/ yet
+  add       copy a video from anywhere (Downloads, an attachment) into <Shorts>/input
 
 Only the Python standard library is used, so `uv run --no-project` or any
 python3 >= 3.8 works on macOS, Windows and Linux.
@@ -632,6 +633,44 @@ def cmd_preview(a):
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi", ".mts", ".3gp"}
 
 
+def default_root():
+    """The Shorts folder: $SHORTS_ROOT, the current folder if it looks like one, else ~/Shorts."""
+    env = os.environ.get("SHORTS_ROOT")
+    if env:
+        return Path(env).expanduser().resolve()
+    cwd = Path.cwd()
+    if (cwd / "input").is_dir() or cwd.name.lower() == "shorts":
+        return cwd
+    return Path.home() / "Shorts"
+
+
+def cmd_add(a):
+    root = Path(a.root).expanduser().resolve() if a.root else default_root()
+    inp = root / "input"
+    inp.mkdir(parents=True, exist_ok=True)
+    (root / "output").mkdir(exist_ok=True)
+    added = []
+    for v in a.videos:
+        src = Path(v.strip().strip('"').strip("'")).expanduser().resolve()
+        if not src.is_file():
+            die("not found: %s" % src)
+        if src.parent == inp:
+            added.append(str(src))
+            continue
+        dst = inp / src.name
+        n = 2
+        while dst.exists():
+            if dst.stat().st_size == src.stat().st_size:
+                break  # same file already copied
+            dst = inp / ("%s_%d%s" % (src.stem, n, src.suffix))
+            n += 1
+        if not dst.exists():
+            log("copying %s -> %s" % (src.name, dst))
+            shutil.copy2(src, dst)
+        added.append(str(dst))
+    log(json.dumps({"root": str(root), "videos": added}, ensure_ascii=False, indent=1))
+
+
 def cmd_pending(a):
     root = Path(a.root).resolve()
     inp = root / "input" if (root / "input").is_dir() else root
@@ -699,12 +738,16 @@ def main():
     v.add_argument("--at", type=float)
     v.add_argument("--out")
 
+    ad = sp.add_parser("add")
+    ad.add_argument("videos", nargs="+")
+    ad.add_argument("--root", help="Shorts folder (default: $SHORTS_ROOT, the current folder if it has input/, else ~/Shorts)")
+
     pe = sp.add_parser("pending")
     pe.add_argument("root", help="the Shorts folder")
     pe.add_argument("--all", action="store_true", help="list every video, even ones already made")
 
     a = p.parse_args()
-    {"check": cmd_check, "prepare": cmd_prepare, "render": cmd_render, "bgm": cmd_bgm, "preview": cmd_preview, "pending": cmd_pending}[a.cmd](a)
+    {"check": cmd_check, "prepare": cmd_prepare, "render": cmd_render, "bgm": cmd_bgm, "preview": cmd_preview, "pending": cmd_pending, "add": cmd_add}[a.cmd](a)
 
 
 if __name__ == "__main__":

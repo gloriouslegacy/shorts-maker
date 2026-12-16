@@ -40,7 +40,7 @@ git clone https://github.com/gloriouslegacy/shorts-maker.git "$HOME\.claude\skil
 
 ```
 SKILL.md                작업 흐름 (Claude가 읽는 지시서)
-scripts/shorts.py       check · prepare · render · bgm · preview · pending
+scripts/shorts.py       check · add · prepare · render · bgm · preview · pending
 scripts/bgm_synth.py    저작권 없는 배경음악 합성기 (표준 라이브러리만 사용)
 references/             운영체제별 설치, 플랫폼 규격, 음악 라이선스, 문제 해결
 assets/fonts/           Pretendard (SIL OFL 1.1)

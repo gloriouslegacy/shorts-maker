@@ -15,9 +15,17 @@ uv run --no-project python "SKILL_DIR/scripts/shorts.py" <subcommand> ...
 
 If `uv` is missing, `python3` (macOS/Linux) or `py` (Windows) works too: the script uses only the standard library. Quote every path; Windows paths and Korean file names are fine when quoted.
 
-## Folders
+## Folders and getting the video
 
-The user keeps a `Shorts` folder: `input/` for sources, `output/` for finished shorts, `bgm/` (optional) for music they downloaded. The script creates `work/<name>/` for intermediate files (clean audio, transcript, frames, per-clip captions) and reuses it, so a re-render never repeats denoising or transcription. If the video is somewhere else, pass `--root <Shorts folder>`; otherwise the parent of `input/` is used.
+The user keeps a `Shorts` folder: `input/` for sources, `output/` for finished shorts, `bgm/` (optional) for music they downloaded. The script creates `work/<name>/` for intermediate files (clean audio, transcript, frames, per-clip captions) and reuses it, so a re-render never repeats denoising or transcription.
+
+Most users work in the Claude desktop app, not a terminal, and hand you the video by dragging it into the message box. It arrives as a file mention with a full path, often outside the Shorts folder (for example `@"/Users/me/Downloads/IMG_2019.mp4"` or `@"C:\Users\me\Videos\clip.mov"`). Others type `@input/...` or just describe it ("the cafe video"). Whatever the form:
+
+1. Find the file. If it's only described, look in `input/`, then Downloads, Desktop, Movies/Videos, newest first, and confirm the name in your reply.
+2. If it isn't already in `<Shorts>/input/`, run `shorts.py add "<path>"`. It copies the video into `input/` (the original stays where it was), never overwrites, and prints the new path. Work only on that copy.
+3. The Shorts folder is the session's working folder when it has `input/` or is named Shorts; otherwise `~/Shorts` (created if missing). Set `SHORTS_ROOT` or pass `--root` to use another.
+
+Video processing runs on the user's own computer. If you can't run commands there (a plain chat with no terminal or file access), say that this skill needs the desktop app's Code tab or Claude Code in a terminal, and stop.
 
 ## Auto mode (영상만 넣고 알아서)
 
@@ -27,7 +35,7 @@ The only reasons to stop and ask are things you can't do safely on your own: ins
 
 | Decision | Auto default |
 |---|---|
-| Which videos | The one given. For "input 폴더 전부/새 영상": run `shorts.py pending "<Shorts>"` and do every video it lists, one after another |
+| Which videos | The one given (after `add`). For "input 폴더 전부/새 영상": run `shorts.py pending "<Shorts>"` and do every video it lists, one after another |
 | Rotation | Look at the frames; if people or text are sideways or upside down, re-run `prepare --rotate ...` |
 | Noise | `--denoise normal`; `strong` if the transcript or frames suggest outdoors, wind, traffic, crowds; `--music` only if Demucs is installed and music is clearly under the voice |
 | Name hints | Take `--prompt` terms from the file name and folder; after transcription, fix obvious misrecognitions in `words.json` using context |
