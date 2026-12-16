@@ -104,6 +104,12 @@ ol.drop{margin:8px 0 0;padding-left:22px}ol.drop li{margin-bottom:6px}
 .ex1{margin:12px 0 14px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
 .ex1 span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 .ex1 code{background:none;padding:0;font-size:14px}
+table.use{border-collapse:collapse;margin:6px 0 12px;font-size:15px;min-width:100%}
+.use th,.use td{border-bottom:1px solid var(--ln);padding:8px 10px;text-align:start;vertical-align:top}
+.use th{font-weight:700;font-size:14px;color:var(--mut)}
+.use td:nth-child(n+2){white-space:nowrap;font-weight:700}
+details h3{margin:16px 0 4px}
+.tips{color:var(--mut);padding-left:20px}.tips li{margin-bottom:6px}.tips b{color:var(--ink)}
 /* faq */
 details{border-bottom:1px solid var(--ln);padding:6px 0}
 summary{cursor:pointer;font-weight:700;font-size:17px;padding:10px 0;min-height:44px;list-style-position:outside}
@@ -419,7 +425,24 @@ uv tool update-shell</pre></div>
   <details><summary>옆 사람 말소리가 남아요</summary><p>무료 도구로는 다른 사람 목소리만 골라서 지우기 어려워요. 음악은 꽤 잘 빠지지만 사람 목소리는 남을 수 있어요. 찍을 때 마이크를 입 가까이 두는 게 제일 확실해요.</p></details>
   <details><summary>받아쓰기가 너무 느려요</summary><p>Apple Silicon 맥은 전용 도구(mlx-whisper)라 빨라요. 윈도우·리눅스·인텔 맥은 기본으로 CPU를 써서 10분짜리 영상이면 몇 분 이상 걸릴 수 있어요. NVIDIA 그래픽카드가 있으면 “받아쓰기 GPU로 돌리게 설정해줘”, 없으면 “받아쓰기 모델 작은 걸로 바꿔줘”라고 하세요. 작은 모델은 빠른 대신 오타가 조금 늘어요.</p></details>
   <details><summary>윈도우에서 경로나 한글 파일 이름 오류가 나요</summary><p>파일·폴더 이름은 영문과 숫자로, 띄어쓰기 없이 지으면 가장 안전해요. 그래도 오류가 나면 오류 문구를 그대로 Claude에게 보여 주면 돼요.</p></details>
-  <details><summary>돈이 드는 부분이 있나요?</summary><p>영상 도구, 폰트, 배경음악은 전부 무료예요. 쓰는 건 Claude 플랜 사용량뿐이에요. 긴 영상을 여러 개 처리하면 사용량이 늘 수 있어요.</p></details>
+  <details id="usage"><summary>돈이 드는 부분이 있나요? Pro로 몇 개나 만들 수 있나요?</summary>
+   <p>영상 도구, 폰트, 배경음악은 전부 무료예요. 소음 제거, 받아쓰기, 렌더링은 내 컴퓨터에서 돌아가서 Claude 사용량을 쓰지 않아요. 사용량은 영상 길이가 아니라 <b>Claude와 주고받는 횟수와 대화 길이</b>로 정해져요.</p>
+   <div class="scroll"><table class="use">
+    <thead><tr><th>상황</th><th>Pro 5시간 한도 중 1개당</th><th>5시간에 대략</th></tr></thead>
+    <tbody>
+     <tr><td>1분 이내 영상, 자동 모드</td><td>약 3.5%</td><td>25~28개</td></tr>
+     <tr><td>10분 영상에서 1개 뽑기</td><td>약 5%</td><td>20개</td></tr>
+     <tr><td>하나씩 물어보며 여러 번 수정</td><td>약 10%</td><td>10개</td></tr>
+     <tr><td>한 대화에서 계속 이어서 만들기</td><td>15% 이상</td><td>6개 이하</td></tr>
+    </tbody></table></div>
+   <p class="note">2026년 12월에 Opus 모델로 직접 재서 Pro 기준으로 환산한 대략적인 값이에요. 5시간 한도와 별개로 주간 한도가 있어서 매일 많이 만들면 주간 한도에 먼저 걸릴 수 있어요. 처음 설치하는 날은 점검·설치 대화 때문에 1~2개 분량이 더 들고, Sonnet 모델로 하면 이보다 덜 들어요.</p>
+   <h3>아끼는 요령</h3>
+   <ul class="tips">
+    <li><b>영상 묶음마다 새 세션</b>을 열어요. 대화가 길어질수록 한 번 주고받을 때마다 앞 내용을 전부 다시 읽어서, 같은 일도 몇 배로 들어요.</li>
+    <li><b>“알아서”로 한 번에</b> 시켜요. 자동 모드는 주고받는 횟수가 절반 정도예요.</li>
+    <li>여러 개는 <b>“input 폴더 전부 알아서 만들어줘”</b>처럼 한 번에 맡겨요. 1개당 비용이 내려가요.</li>
+    <li>고칠 게 있으면 <b>한 번에 모아서</b> 말해요. “음악 빼고, 제목은 ○○로, 자막 조금 작게”처럼요.</li>
+   </ul></details>
   <details><summary>영상이 외부로 올라가나요?</summary><p>영상과 음성 파일은 내 컴퓨터 안에서만 처리돼요. 구간 추천과 캡션 작성을 위해 받아쓴 글자만 Claude가 읽어요.</p></details>
  </div>
 </section>
