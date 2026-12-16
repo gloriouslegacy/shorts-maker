@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>쇼츠 메이커 사용 가이드</title>
-<meta name="claude:search" content="맥·윈도우·리눅스에서 무료 도구로 인스타 릴스·유튜브 쇼츠를 만드는 Claude 스킬의 사용 가이드. 운영체제별 설치부터 영상 넣기, 소음 제거와 자동 자막, 무료 배경음악, 세로 변환, 인스타 업로드까지 순서대로 안내하고 바로 복사해 쓰는 프롬프트 예시를 담았다. 지하철 노선도처럼 이어진 단계와 휴대폰 화면 미리보기로 구성된 반응형 튜토리얼 페이지.">
+<meta name="claude:search" content="맥·윈도우·리눅스에서 무료 도구로 인스타 릴스·유튜브 쇼츠를 만드는 Claude 스킬의 사용 가이드. 운영체제별 설치부터 영상 넣기, 소음 제거와 자동 자막, 무료 배경음악, 세로 변환, 인스타 업로드까지 순서대로 안내하고, 영상만 넣으면 끝까지 알아서 만드는 자동 모드와 바로 복사해 쓰는 프롬프트 예시를 담았다. 지하철 노선도처럼 이어진 단계와 휴대폰 화면 미리보기로 구성된 반응형 튜토리얼 페이지.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mut:light-dark(#4d4d4d,#a6adb8);--ln:light-dark(#e3e3e3,#272c35);--card:light-dark(#f4f5f6,#161a21);--r:#e6261f;--b:#0a5cff;--a:#ffb400;--g:#00a05a}
@@ -95,6 +95,11 @@ body[data-os=mac] .os:not(.mac),body[data-os=win] .os:not(.win),body[data-os=lin
 .moods div{border-left:8px solid var(--c);padding:4px 0 4px 14px}
 .moods b{display:block;font-size:17px}
 .moods span{color:var(--mut);font-size:15px}
+.autop h3{margin-top:18px}.autop h3:first-child{margin-top:0}
+.dec{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px 14px;margin:12px 0 0}
+.dec dt{font-weight:700}
+.dec dd{margin:0;color:var(--mut)}
+@media(max-width:420px){.dec{grid-template-columns:minmax(0,1fr)}.dec dd{margin-bottom:6px}}
 /* faq */
 details{border-bottom:1px solid var(--ln);padding:6px 0}
 summary{cursor:pointer;font-weight:700;font-size:17px;padding:10px 0;min-height:44px;list-style-position:outside}
@@ -111,7 +116,7 @@ footer{color:var(--mut);font-size:14px}
  <div class="wrap hero">
   <div>
    <h1>찍어둔 영상을 자막 들어간 릴스로, 내 컴퓨터에서 무료로</h1>
-   <p class="lead">Claude에게 “이 영상 쇼츠로 만들어줘”라고 하면 소음 제거, 자동 자막, 무료 배경음악, 9:16 변환까지 해서 바로 올릴 mp4와 캡션을 만들어 줘요. 처음 한 번 설치하고, 그다음부터는 영상만 넣고 말로 시키면 돼요.</p>
+   <p class="lead">Claude에게 “이 영상 쇼츠로 만들어줘”라고 하면 소음 제거, 자동 자막, 무료 배경음악, 9:16 변환까지 해서 바로 올릴 mp4와 캡션을 만들어 줘요. 처음 한 번 설치하고, 그다음부터는 영상만 넣고 “알아서 만들어줘” 한마디면 돼요.</p>
    <div class="req">
     <div style="--c:var(--b)"><b>맥 · 윈도우 · 리눅스</b><span>64비트, 메모리 8GB 이상, 저장공간 10GB 이상 여유 있게</span></div>
     <div style="--c:var(--a)"><b>Claude 유료 플랜</b><span>Pro 이상. 맥·윈도우는 데스크톱 앱, 리눅스는 터미널에서 써요</span></div>
@@ -151,7 +156,7 @@ footer{color:var(--mut);font-size:14px}
 </header>
 
 <nav class="scroll" aria-label="섹션">
- <a href="#flow">전체 흐름</a><a href="#setup">설치</a><a href="#input">영상 넣기</a><a href="#music">배경음악</a><a href="#examples">프롬프트 예시</a><a href="#upload">인스타 업로드</a><a href="#faq">문제 해결</a>
+ <a href="#flow">전체 흐름</a><a href="#setup">설치</a><a href="#input">영상 넣기</a><a href="#auto">자동 모드</a><a href="#music">배경음악</a><a href="#examples">프롬프트 예시</a><a href="#upload">인스타 업로드</a><a href="#faq">문제 해결</a>
 </nav>
 
 <section class="band" id="flow">
@@ -260,7 +265,36 @@ uv tool update-shell</pre></div>
   </div>
  </div>
 </section>
-<section class="band dark" id="music">
+<section class="band dark" id="auto">
+ <div class="wrap">
+  <h2>제일 쉬운 방법: 영상 넣고 “알아서”</h2>
+  <p class="sub">이렇게 말하면 중간에 묻지 않고 끝까지 만들어요. 다 만든 뒤에 무엇을 어떻게 골랐는지 알려 주니, 마음에 안 드는 것만 말로 고치면 돼요.</p>
+  <div class="two">
+   <div class="autop">
+    <h3>영상 하나</h3>
+    <div class="code prompt"><pre>@input/today.mp4 알아서 쇼츠로 만들어줘.</pre></div>
+    <h3>새로 넣은 영상 전부</h3>
+    <div class="code prompt"><pre>input 폴더에 새로 넣은 영상 전부 알아서 쇼츠로 만들어줘.</pre></div>
+    <p class="note">이미 쇼츠로 만든 영상은 건너뛰어요.</p>
+    <h3>긴 영상에서 여러 개</h3>
+    <div class="code prompt"><pre>@input/talk.mp4 알아서 쇼츠 3개 뽑아줘.</pre></div>
+    <p class="note">파일 이름은 예시예요. 고칠 때는 “음악 빼줘”, “다른 구간으로”, “제목을 ○○로 바꿔줘”처럼 말하면 돼요. “앞으로 이 스타일로 해줘”라고 하면 다음 자동 작업에도 그대로 써요.</p>
+   </div>
+   <div class="box"><h3>Claude가 알아서 정하는 것</h3>
+    <dl class="dec">
+     <dt>영상 방향</dt><dd>옆으로 누워 있으면 바로 세워요</dd>
+     <dt>소음</dt><dd>기본으로 지우고, 바람·차 소리가 심하면 더 강하게 지워요</dd>
+     <dt>구간</dt><dd>1분 이하면 앞뒤 빈 부분만 잘라 통째로 쓰고, 길면 제일 좋은 15~45초를 골라요. 다른 후보 두 개도 알려 줘요</dd>
+     <dt>화면 배치</dt><dd>세로 영상은 그대로, 화면 녹화는 위에 제목·아래 자막, 가로 인물 영상은 사람 쪽으로 잘라요</dd>
+     <dt>제목</dt><dd>화면 녹화엔 항상 넣어요. 말 없는 영상엔 화면에 보이는 것만으로 짧게 붙여요</dd>
+     <dt>배경음악</dt><dd>말하는 영상엔 잔잔하게 작게, 말 없는 영상엔 분위기에 맞춰 크게 넣어요. bgm 폴더에 곡이 있으면 그 곡을 써요</dd>
+     <dt>마무리</dt><dd>자막이 얼굴을 가리거나 잘리지 않는지 직접 확인하고, 올릴 캡션 글까지 써요</dd>
+    </dl></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="music">
  <div class="wrap">
   <h2>배경음악은 공짜로, 저작권 걱정 없이</h2>
   <p class="sub">“배경음악 넣어줘”라고만 하면 돼요. 말하는 동안엔 음악이 알아서 작아지고, 처음과 끝은 부드럽게 들어오고 나가요.</p>
@@ -286,7 +320,7 @@ uv tool update-shell</pre></div>
  </div>
 </section>
 
-<section class="band" id="examples">
+<section class="band dark" id="examples">
  <div class="wrap">
   <h2>이렇게 말하면 돼요: 상황별 프롬프트</h2>
   <p class="sub">노란 상자를 복사해서 파일 이름만 바꿔 쓰세요. 아래 파일 이름과 제목은 예시예요.</p>
@@ -334,7 +368,7 @@ uv tool update-shell</pre></div>
  </div>
 </section>
 
-<section class="band dark" id="upload">
+<section class="band" id="upload">
  <div class="wrap">
   <h2>완성본은 output에 세 개씩 생겨요</h2>
   <div class="two">
@@ -358,7 +392,7 @@ uv tool update-shell</pre></div>
  </div>
 </section>
 
-<section class="band" id="faq">
+<section class="band dark" id="faq">
  <div class="wrap">
   <h2>막히면 여기부터 보세요</h2>
   <details><summary>처음 만들 때 엄청 오래 걸려요</summary><p>첫 받아쓰기 때 음성 인식 모델(1~3GB)을 내려받아서 그래요. 두 번째부터는 훨씬 빨라요.</p></details>

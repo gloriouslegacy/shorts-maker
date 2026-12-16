@@ -1,6 +1,6 @@
 ---
 name: shorts-maker
-description: Turn the user's own videos (long talks or vlogs, screen recordings and app demos, vertical phone clips) into upload-ready 9:16 shorts for Instagram Reels, YouTube Shorts and TikTok, using only free local tools on macOS, Windows or Linux. Removes background noise, transcribes speech with Whisper, burns in big word-by-word highlighted captions, reframes to 1080x1920, adds royalty-free background music with automatic ducking, and writes the post caption with hashtags. Use this whenever the user wants a short, reel, 쇼츠, 릴스, 숏폼, 세로 영상, or asks to add subtitles/자막, remove noise/소음 제거, add background music/배경음악 to a clip, cut highlights from a long video, or make a video ready to post, even if they only drop a video file and say "make this postable".
+description: Turn the user's own videos (long talks or vlogs, screen recordings and app demos, vertical phone clips) into upload-ready 9:16 shorts for Instagram Reels, YouTube Shorts and TikTok, using only free local tools on macOS, Windows or Linux. Removes background noise, transcribes speech with Whisper, burns in big word-by-word highlighted captions, reframes to 1080x1920, adds royalty-free background music with automatic ducking, and writes the post caption with hashtags. Use this whenever the user wants a short, reel, 쇼츠, 릴스, 숏폼, 세로 영상, or asks to add subtitles/자막, remove noise/소음 제거, add background music/배경음악 to a clip, cut highlights from a long video, or make a video ready to post, even if they only drop a video file with no instructions, or say 알아서/자동으로/그냥 만들어줘 (auto mode: no questions, finished files at the end).
 ---
 
 # Shorts maker
@@ -18,6 +18,27 @@ If `uv` is missing, `python3` (macOS/Linux) or `py` (Windows) works too: the scr
 ## Folders
 
 The user keeps a `Shorts` folder: `input/` for sources, `output/` for finished shorts, `bgm/` (optional) for music they downloaded. The script creates `work/<name>/` for intermediate files (clean audio, transcript, frames, per-clip captions) and reuses it, so a re-render never repeats denoising or transcription. If the video is somewhere else, pass `--root <Shorts folder>`; otherwise the parent of `input/` is used.
+
+## Auto mode (영상만 넣고 알아서)
+
+Use auto mode when the user gives a video with no other instructions, or says 알아서, 자동으로, 그냥 만들어줘, 다 맡길게, or asks for every new video in `input/`. The user wants finished files, not a conversation: run the whole workflow below without stopping, make every choice yourself with the defaults here, and explain the choices once at the end so they can ask for changes.
+
+The only reasons to stop and ask are things you can't do safely on your own: installing missing tools (step 1; ask once, then continue), or a video you can't make sense of at all.
+
+| Decision | Auto default |
+|---|---|
+| Which videos | The one given. For "input 폴더 전부/새 영상": run `shorts.py pending "<Shorts>"` and do every video it lists, one after another |
+| Rotation | Look at the frames; if people or text are sideways or upside down, re-run `prepare --rotate ...` |
+| Noise | `--denoise normal`; `strong` if the transcript or frames suggest outdoors, wind, traffic, crowds; `--music` only if Demucs is installed and music is clearly under the voice |
+| Name hints | Take `--prompt` terms from the file name and folder; after transcription, fix obvious misrecognitions in `words.json` using context |
+| Clip | Up to 60 s: the whole video, dead air trimmed. Longer: the single best 15–45 s moment (strong opening line, complete thought). If the user asked for several (“3개”), the best N that don't overlap |
+| Layout | Portrait → `keep`; screen recording → `screen`; one person/subject → `crop` with `--crop-x` from the frames; otherwise `blur` |
+| Title | Screen recordings: always, from what's shown or said. Speech clips: only when the hook isn't already in the first caption. No speech: a short, plain title based only on what is unmistakably visible (“오늘의 운동 기록”, “카페 브이로그”), never specifics you can't see (exercise names, places, products); `--title-pos bottom` if a head is near the top |
+| Music | Speech: `gen:lofi` or `gen:calm` at `--bgm-volume -24` (ducks under the voice). No speech: `gen:bright` for action and sport, `gen:calm` for scenery, `gen:lofi` for daily life, at `-12` with `--orig-audio raw --orig-volume -10 --no-duck`. A track in `Shorts/bgm/` wins over generated music. If `Shorts/shorts-style.json` exists, its settings win over all of these |
+| Check | Always run step 7 on your own output and fix what's wrong before reporting |
+| Caption | Always write `_caption.txt` |
+
+Report at the end in a few lines per video: the files, the clip range and why you picked it, layout, title, music, any rotation or text corrections, and one line inviting changes (“음악 빼줘”, “다른 구간으로”, “제목 바꿔줘”). For long videos, also list two runner-up moments with their times so the user can ask for them.
 
 ## Workflow
 
@@ -101,7 +122,7 @@ Tell the user, briefly: which files were made (full paths), length, layout, what
 | voice sounds muffled / still noisy | `prepare --denoise light` (or `strong`) `--no-transcribe`, then render |
 | add / change / remove music | `--bgm ...` or `--bgm none`, render again |
 | keep this style from now on | save the flags to `Shorts/shorts-style.json` and read that file before every future render |
-| make all videos in input/ | prepare each; render short ones directly; for ones over 60 s, collect candidates for all of them and ask once |
+| make all videos in input/ | `shorts.py pending "<Shorts>"` lists the ones without output yet; in auto mode, make them all; otherwise render short ones directly and for ones over 60 s collect candidates for all of them and ask once |
 
 ## When something fails
 

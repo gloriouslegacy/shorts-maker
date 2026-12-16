@@ -6,6 +6,8 @@
 
 ## 할 수 있는 일
 
+> **영상만 넣고 “알아서 쇼츠로 만들어줘”** 한마디면, 중간에 묻지 않고 구간·화면 배치·제목·배경음악까지 정해서 끝까지 만들어요. 새로 넣은 영상 여러 개도 한 번에 처리해요.
+
 - **주변 소음 제거**: 에어컨, 바람, 키보드 소리를 지우고 음량을 맞춰요 (RNNoise, 필요하면 DeepFilterNet). 배경에 깔린 음악은 Demucs로 분리해요.
 - **자동 자막**: Whisper로 받아쓰고, 말하는 단어를 강조하는 큰 자막을 입혀요. 조용한 구간에서 지어낸 문장은 걸러내요.
 - **세로 변환**: 원본 유지, 인물 크롭, 화면 녹화(위 제목·아래 자막), 흐린 배경 레이아웃 중에서 골라요. 옆으로 누운 영상도 바로 세워요.
@@ -38,7 +40,7 @@ git clone https://github.com/gloriouslegacy/shorts-maker.git "$HOME\.claude\skil
 
 ```
 SKILL.md                작업 흐름 (Claude가 읽는 지시서)
-scripts/shorts.py       check · prepare · render · bgm · preview
+scripts/shorts.py       check · prepare · render · bgm · preview · pending
 scripts/bgm_synth.py    저작권 없는 배경음악 합성기 (표준 라이브러리만 사용)
 references/             운영체제별 설치, 플랫폼 규격, 음악 라이선스, 문제 해결
 assets/fonts/           Pretendard (SIL OFL 1.1)

@@ -8,6 +8,7 @@ Subcommands
   render    captions + reframe + music + encode one clip      (run once per short)
   bgm       synthesize a royalty-free music loop
   preview   grab a still from a finished short to check the layout
+  pending   list videos in <Shorts>/input that have no short in output/ yet
 
 Only the Python standard library is used, so `uv run --no-project` or any
 python3 >= 3.8 works on macOS, Windows and Linux.
@@ -628,6 +629,22 @@ def cmd_preview(a):
     log(str(o))
 
 
+VIDEO_EXT = {".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi", ".mts", ".3gp"}
+
+
+def cmd_pending(a):
+    root = Path(a.root).resolve()
+    inp = root / "input" if (root / "input").is_dir() else root
+    out = root / "output"
+    todo = []
+    for f in sorted(inp.iterdir()):
+        if f.is_file() and f.suffix.lower() in VIDEO_EXT and not f.name.startswith("."):
+            stem = re.sub(r"[^\w\-]+", "_", f.stem, flags=re.U).strip("_") or "video"
+            if a.all or not list(out.glob("%s_short*.mp4" % stem)):
+                todo.append(str(f))
+    log(json.dumps({"input": str(inp), "pending": todo}, ensure_ascii=False, indent=1))
+
+
 # ---------------------------------------------------------------- cli
 
 def main():
@@ -682,8 +699,12 @@ def main():
     v.add_argument("--at", type=float)
     v.add_argument("--out")
 
+    pe = sp.add_parser("pending")
+    pe.add_argument("root", help="the Shorts folder")
+    pe.add_argument("--all", action="store_true", help="list every video, even ones already made")
+
     a = p.parse_args()
-    {"check": cmd_check, "prepare": cmd_prepare, "render": cmd_render, "bgm": cmd_bgm, "preview": cmd_preview}[a.cmd](a)
+    {"check": cmd_check, "prepare": cmd_prepare, "render": cmd_render, "bgm": cmd_bgm, "preview": cmd_preview, "pending": cmd_pending}[a.cmd](a)
 
 
 if __name__ == "__main__":
